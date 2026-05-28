@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Risk-Driven Reliability Field Reference Guide — Asset Risk Analysis, RCM Strategy, Risk-Based Planning & Scheduling. Reliability Day Workshop by Saul Soto · VisualK.">
+<meta name="theme-color" content="#0D1B2A">
+<meta name="author" content="Saul Soto · VisualK">
+<meta name="robots" content="index, follow">
+<title>Risk-Driven Reliability Field Reference Guide | VisualK</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.34.0/dist/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0D1B2A;--navy2:#1A2E42;--navy3:#243C56;
+  --yellow:#F5C518;--yellow2:#E6B800;
+  --red:#C0392B;--amber:#D35400;--teal:#0D7A6B;--green:#1E7B45;--blue:#185FA5;
+  --bg:#F4F5F7;--card:#fff;--border:rgba(0,0,0,0.08);
+  --txt:#0D1B2A;--txt2:#4A5568;--txt3:#718096;
+}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font-family:'Sora',sans-serif;background:var(--bg);color:var(--txt);font-size:14px;line-height:1.6;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:920px;margin:0 auto;padding-bottom:3rem}
+
+/* HEADER */
+.hdr{background:var(--navy);padding:2rem 2rem 1.75rem;position:relative;overflow:hidden}
+.hdr::after{content:'';position:absolute;right:0;top:0;width:6px;height:100%;background:var(--yellow)}
+.hdr-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.9rem;flex-wrap:wrap;gap:.75rem}
+.hdr-tag{display:inline-flex;align-items:center;gap:6px;background:rgba(245,197,24,0.12);border:1px solid rgba(245,197,24,0.25);color:var(--yellow);font-size:10px;font-family:'JetBrains Mono',monospace;letter-spacing:.1em;padding:4px 10px;border-radius:3px;text-transform:uppercase}
+.hdr-logo-wrap{display:flex;align-items:center;gap:10px}
+.hdr-logo{height:34px;width:auto;display:block;max-width:min(180px,48vw)}
+.hdr-logo-link{display:inline-flex;align-items:center;background:#fff;padding:5px 10px;border-radius:4px;box-shadow:0 2px 8px rgba(0,0,0,.22);transition:box-shadow .2s}
+.hdr-logo-link:hover{box-shadow:0 4px 14px rgba(0,0,0,.28)}
+.hdr h1{font-size:22px;font-weight:700;color:#fff;line-height:1.2;margin-bottom:.3rem}
+.hdr-sub{font-size:13px;color:rgba(255,255,255,.5);margin-bottom:1.2rem;max-width:540px}
+.hdr-stds{display:flex;flex-wrap:wrap;gap:6px}
+.std-tag{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.65);font-size:10px;font-family:'JetBrains Mono',monospace;padding:3px 9px;border-radius:3px;letter-spacing:.03em}
+
+/* TABS */
+.tabs{background:var(--navy2);display:flex;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid rgba(255,255,255,.06)}
+.tabs::-webkit-scrollbar{display:none}
+.tab{padding:11px 18px;font-size:12px;font-weight:500;color:rgba(255,255,255,.4);background:none;border:none;cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent;font-family:'Sora',sans-serif;transition:color .15s,border-color .15s}
+.tab:hover{color:rgba(255,255,255,.75)}
+.tab.on{color:#fff;border-bottom-color:var(--yellow)}
+
+/* PANELS */
+.panel{display:none;padding:1.75rem 2rem}
+.panel.on{display:block}
+.panel[hidden]{display:none!important}
+
+/* SECTION HEAD */
+.sh{display:flex;align-items:flex-start;gap:10px;margin-bottom:1.25rem}
+.sh-dot{width:32px;height:32px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.sh h2{font-size:16px;font-weight:600;margin-bottom:2px}
+.sh small{font-size:11px;color:var(--txt3);font-family:'JetBrains Mono',monospace}
+
+/* CARDS */
+.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1.1rem 1.25rem;margin-bottom:.9rem}
+.card-lbl{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--txt3);margin-bottom:.6rem;display:flex;align-items:center;gap:5px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-bottom:.9rem}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin-bottom:.9rem}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem;margin-bottom:.9rem}
+
+/* FORMULA */
+.fbox{background:var(--navy);border-radius:7px;padding:.85rem 1rem;margin:.6rem 0}
+.fbox-lbl{font-size:10px;color:rgba(255,255,255,.4);margin-bottom:4px;font-family:'JetBrains Mono',monospace}
+.fbox-txt{font-family:'JetBrains Mono',monospace;font-size:13px;color:#E2E8F0;letter-spacing:.02em}
+
+/* WEIGHT BARS */
+.wbar{margin-bottom:9px}
+.wbar-row{display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px}
+.wbar-row span:last-child{font-family:'JetBrains Mono',monospace;font-weight:600}
+.wbar-track{height:7px;background:var(--bg);border-radius:4px;overflow:hidden}
+.wbar-fill{height:100%;border-radius:4px}
+
+/* RISK MATRIX */
+.rmat{display:grid;grid-template-columns:18px repeat(5,1fr);gap:2px;font-size:10px}
+.rc{height:24px;border-radius:3px;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:11px}
+.rc-lbl{color:var(--txt3);display:flex;align-items:center;justify-content:center;font-size:9px}
+.rc-hdr{color:var(--txt3);display:flex;align-items:center;justify-content:center;font-size:9px}
+.rg{background:#D4EDDA;color:#155724}
+.ry{background:#FFF3CD;color:#856404}
+.rr{background:#F8D7DA;color:#721C24}
+
+/* PRINCIPLES */
+.pl{list-style:none}
+.pl li{display:flex;gap:9px;padding:7px 0;border-bottom:1px solid var(--border);font-size:13px;color:var(--txt2)}
+.pl li:last-child{border:none}
+.pl li::before{content:'→';color:var(--yellow2);font-weight:700;flex-shrink:0;margin-top:1px}
+
+/* KPI TABLES */
+.kt{width:100%;border-collapse:collapse;font-size:12px}
+.kt thead tr{background:var(--navy)}
+.kt thead th{color:rgba(255,255,255,.75);font-weight:500;font-size:10px;text-transform:uppercase;letter-spacing:.08em;padding:9px 11px;text-align:left}
+.kt tbody tr{border-bottom:1px solid var(--border)}
+.kt tbody tr:hover{background:#F8F9FA}
+.kt tbody td{padding:9px 11px;color:var(--txt2);vertical-align:top}
+.kt tbody td:first-child{color:var(--txt);font-weight:500}
+.mono{font-family:'JetBrains Mono',monospace;font-size:10.5px}
+.tbadge{display:inline-block;padding:2px 8px;border-radius:3px;font-size:11px;font-family:'JetBrains Mono',monospace;font-weight:600;white-space:nowrap}
+.t-g{background:#EAF7EF;color:#1A6B3C}
+.t-r{background:#FEF0ED;color:#922B21}
+.t-b{background:#EEF5FC;color:#185FA5}
+.t-a{background:#FEF8F0;color:#9A5B10}
+
+/* BENCHMARK */
+.bm{background:var(--navy);border-radius:7px;padding:.7rem 1rem;display:flex;gap:9px;align-items:flex-start;margin:.75rem 0}
+.bm-ico{color:var(--yellow);font-size:14px;flex-shrink:0;margin-top:1px}
+.bm-txt{font-size:11.5px;color:rgba(255,255,255,.6);line-height:1.55}
+.bm-txt strong{color:rgba(255,255,255,.9);font-weight:500}
+
+/* QUOTE */
+.quote{border-left:3px solid var(--yellow);padding:.75rem 1rem;background:#FAFBFC;border-radius:0 7px 7px 0;margin:.75rem 0}
+.quote p{font-size:13px;color:var(--txt2);font-style:italic;line-height:1.6}
+.quote cite{display:block;font-size:11px;color:var(--txt3);margin-top:5px;font-style:normal;font-weight:600}
+
+/* FLOW */
+.flow{display:flex;overflow-x:auto;margin:.75rem 0}
+.fs{flex:1;min-width:100px;background:var(--card);border:1px solid var(--border);padding:.65rem .5rem;text-align:center;position:relative}
+.fs:first-child{border-radius:8px 0 0 8px}
+.fs:last-child{border-radius:0 8px 8px 0}
+.fs:not(:first-child){border-left:none}
+.fs-n{width:18px;height:18px;border-radius:50%;background:var(--navy);color:#fff;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 5px;font-family:'JetBrains Mono',monospace}
+.fs-l{font-size:11px;font-weight:600;margin-bottom:2px}
+.fs-s{font-size:9px;color:var(--txt3)}
+
+/* MATURITY */
+.mcard{border-radius:10px;padding:1rem;border:1px solid var(--border)}
+.mlbl{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:3px}
+.mrange{font-family:'JetBrains Mono',monospace;font-size:17px;font-weight:700;margin-bottom:.65rem;line-height:1}
+.msigns-hdr{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+.msign{font-size:11px;color:var(--txt2);padding:2px 0;border-bottom:1px solid rgba(0,0,0,.05);display:flex;gap:5px}
+.msign:last-child{border:none}
+.msign::before{content:'•';flex-shrink:0}
+.mact-hdr{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin:8px 0 4px}
+.mact{font-size:11px;color:var(--txt2);padding:2px 0;display:flex;gap:5px}
+.mact::before{content:'↗';font-size:9px;flex-shrink:0;margin-top:2px}
+.m-r{background:#FEF2F0;border-color:#FCCDC8}.m-r .mlbl,.m-r .mrange,.m-r .msigns-hdr,.m-r .mact-hdr{color:#C0392B}.m-r .msign::before{color:#C0392B}
+.m-d{background:#FEF8F0;border-color:#FADDBA}.m-d .mlbl,.m-d .mrange,.m-d .msigns-hdr,.m-d .mact-hdr{color:#D35400}.m-d .msign::before{color:#D35400}
+.m-p{background:#EDF7F5;border-color:#A8DDD3}.m-p .mlbl,.m-p .mrange,.m-p .msigns-hdr,.m-p .mact-hdr{color:#0D7A6B}.m-p .msign::before{color:#0D7A6B}
+.m-w{background:#EEF5FC;border-color:#B8D4EE}.m-w .mlbl,.m-w .mrange,.m-w .msigns-hdr,.m-w .mact-hdr{color:#185FA5}.m-w .msign::before{color:#185FA5}
+
+/* KPI 4-PILLAR HEADER */
+.pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem;margin-bottom:1.25rem}
+.pillar{border-radius:8px;padding:.85rem 1rem;text-align:center}
+.pillar-n{font-size:22px;font-weight:700;margin-bottom:4px;line-height:1}
+.pillar-t{font-size:12px;font-weight:600;margin-bottom:2px}
+.pillar-q{font-size:11px;opacity:.75;margin-bottom:6px;line-height:1.35}
+.pillar-std{font-size:10px;font-family:'JetBrains Mono',monospace;font-weight:600;padding:2px 8px;border-radius:3px;display:inline-block}
+.p1{background:#C0392B;color:#fff}.p1 .pillar-std{background:rgba(0,0,0,.2)}
+.p2{background:#0D7A6B;color:#fff}.p2 .pillar-std{background:rgba(0,0,0,.2)}
+.p3{background:#D35400;color:#fff}.p3 .pillar-std{background:rgba(0,0,0,.2)}
+.p4{background:#1E7B45;color:#fff}.p4 .pillar-std{background:rgba(0,0,0,.2)}
+
+/* STD CARD */
+.stdcard{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:.9rem 1rem;border-left:3px solid}
+.stdcard-code{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;margin-bottom:3px}
+.stdcard-name{font-size:12px;color:var(--txt2);margin-bottom:5px}
+.stdcard-desc{font-size:11.5px;color:var(--txt3);line-height:1.55}
+
+/* KEY GOALS */
+.goals{display:flex;flex-direction:column;gap:6px}
+.goal{display:flex;align-items:center;gap:12px;background:var(--navy);border-radius:7px;padding:.7rem 1rem}
+.goal-num{font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:700;min-width:64px;line-height:1}
+.goal-txt{font-size:13px;color:rgba(255,255,255,.75)}
+.g-g .goal-num{color:#4ADE80}
+.g-r .goal-num{color:#FC9090}
+.g-b .goal-num{color:#60A5FA}
+.g-a .goal-num{color:#FBBF24}
+.g-w .goal-num{color:#E2E8F0}
+
+/* DIVIDER */
+hr{border:none;border-top:1px solid var(--border);margin:1.25rem 0}
+
+/* MINI-EXAMPLE */
+.pump-steps{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin:.75rem 0}
+.pstep{background:var(--navy);border-radius:8px;padding:.75rem 1rem}
+.pstep-hdr{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--yellow);margin-bottom:5px}
+.pstep-body{font-size:12px;color:rgba(255,255,255,.7);line-height:1.5}
+.pstep-body strong{color:#fff}
+
+/* SCORE TABLE */
+.score-tbl{width:100%;border-collapse:collapse;font-size:12px}
+.score-tbl thead th{background:var(--navy);color:rgba(255,255,255,.75);font-size:10px;text-transform:uppercase;letter-spacing:.07em;padding:8px 10px;text-align:left}
+.score-tbl tbody td{padding:7px 10px;border-bottom:1px solid var(--border);color:var(--txt2);vertical-align:middle}
+.score-tbl tbody td:first-child{font-weight:500;color:var(--txt)}
+.star{color:#F5C518;font-size:11px}
+
+/* FOOTER */
+.ftr{background:var(--navy);padding:1.25rem 2rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;border-top:3px solid var(--yellow)}
+.ftr-left{display:flex;flex-direction:column;gap:6px}
+.ftr-brand{font-size:12px;color:rgba(255,255,255,.45)}
+.ftr-brand strong{color:rgba(255,255,255,.8);font-weight:500}
+.ftr-stds{font-size:10px;color:rgba(255,255,255,.25);font-family:'JetBrains Mono',monospace}
+.ftr-right{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.ftr-logo-wrap{display:inline-flex;align-items:center;background:#fff;padding:5px 10px;border-radius:4px;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.ftr-logo{height:28px;width:auto;display:block;max-width:150px}
+.ftr-link{font-size:11px;color:rgba(255,255,255,.45);text-decoration:none;font-family:'JetBrains Mono',monospace;letter-spacing:.03em;transition:color .2s}
+.ftr-link:hover{color:var(--yellow)}
+.ftr-link-arr{color:var(--yellow);font-size:10px;margin-left:3px}
+
+/* TABLE SCROLL (mobile) */
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -.25rem;padding:0 .25rem}
+.tscroll .kt,.tscroll .score-tbl{min-width:520px}
+
+/* STICKY TABS on scroll */
+.tabs-sticky{position:sticky;top:0;z-index:100}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .pillars{grid-template-columns:repeat(2,1fr)}
+  .grid4{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:768px){
+  .hdr{padding:1.5rem 1.25rem 1.35rem}
+  .hdr h1{font-size:19px}
+  .hdr-sub{font-size:12px}
+  .panel{padding:1.35rem 1.25rem}
+  .tab{padding:12px 14px;font-size:11px;min-height:44px}
+  .sh h2{font-size:15px}
+  .ftr{padding:1.1rem 1.25rem}
+  .ftr-right{align-items:flex-start}
+  .flow .fs{min-width:88px}
+  .pillar-n{font-size:20px}
+}
+@media(max-width:620px){
+  .grid2,.grid3,.grid4,.pillars,.pump-steps{grid-template-columns:1fr}
+  .hdr-top{flex-direction:column-reverse;align-items:flex-start}
+  .hdr-logo{height:24px}
+  .panel{padding:1.15rem 1rem}
+  .card{padding:.95rem 1rem}
+  .fbox-txt{font-size:12px}
+  .goal{flex-direction:column;align-items:flex-start;gap:6px}
+  .goal-num{min-width:auto}
+  .rmat{font-size:9px}
+  .rc{height:22px;font-size:10px}
+  .ftr{flex-direction:column;align-items:flex-start}
+}
+@media(max-width:380px){
+  .hdr h1{font-size:17px}
+  .std-tag{font-size:9px;padding:2px 7px}
+  .tab{padding:10px 11px}
+}
+@supports(padding:max(0px)){
+  .hdr{padding-left:max(1.25rem,env(safe-area-inset-left));padding-right:max(1.25rem,env(safe-area-inset-right))}
+  .panel{padding-left:max(1rem,env(safe-area-inset-left));padding-right:max(1rem,env(safe-area-inset-right))}
+  .ftr{padding-left:max(1.25rem,env(safe-area-inset-left));padding-right:max(1.25rem,env(safe-area-inset-right));padding-bottom:max(1.1rem,env(safe-area-inset-bottom))}
+}
+@media print{
+  .tabs,.tabs-sticky{display:none}
+  .panel{display:block!important;page-break-inside:avoid;padding:1rem 0}
+  body{background:#fff;font-size:11pt}
+  .hdr{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+<h2 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Risk-Driven Reliability Reference Guide — Reliability Day Workshop by Saul Soto · VisualK</h2>
+
+<!-- HEADER -->
+<div class="hdr">
+  <div class="hdr-top">
+    <div class="hdr-tag"><i class="ti ti-certificate" aria-hidden="true"></i> Reliability Day Workshop · 2026</div>
+    <a href="https://visualk.com/en/" target="_blank" rel="noopener" class="hdr-logo-link" aria-label="VisualK website">
+      <img src="assets/logo-visualk.png" alt="VisualK" class="hdr-logo" onerror="this.onerror=null;this.src='assets/logo-visualk.svg'">
+    </a>
+  </div>
+  <h1>Risk-Driven Reliability<br>Field Reference Guide</h1>
+  <p class="hdr-sub">Asset Risk Analysis · RCM Strategy · Risk-Based Planning & Scheduling<br>Aligned to the Reliability Day Workshop — Saul Soto</p>
+  <div class="hdr-stds">
+    <span class="std-tag">ISO 55001</span><span class="std-tag">ISO 31000</span><span class="std-tag">SAE JA1011</span>
+    <span class="std-tag">IEC 60300-3-11</span><span class="std-tag">EN 15341</span><span class="std-tag">SMRP Best Practices</span><span class="std-tag">Doc Palmer P&S</span>
+  </div>
+</div>
+
+<!-- NAV -->
+<div class="tabs tabs-sticky" role="tablist" aria-label="Guide sections">
+  <button class="tab on" type="button" role="tab" aria-selected="true" aria-controls="panel-ara" id="tab-ara" data-panel="ara">Asset Risk Analysis</button>
+  <button class="tab" type="button" role="tab" aria-selected="false" aria-controls="panel-rcm" id="tab-rcm" data-panel="rcm">RCM Strategy</button>
+  <button class="tab" type="button" role="tab" aria-selected="false" aria-controls="panel-ps" id="tab-ps" data-panel="ps">Risk-Based Planning</button>
+  <button class="tab" type="button" role="tab" aria-selected="false" aria-controls="panel-kpis" id="tab-kpis" data-panel="kpis">KPIs & Benchmarks</button>
+  <button class="tab" type="button" role="tab" aria-selected="false" aria-controls="panel-maturity" id="tab-maturity" data-panel="maturity">Maturity Model</button>
+  <button class="tab" type="button" role="tab" aria-selected="false" aria-controls="panel-standards" id="tab-standards" data-panel="standards">Standards</button>
+</div>
+
+<!-- ══ PANEL 1: ARA ══ -->
+<div class="panel on" id="panel-ara" role="tabpanel" aria-labelledby="tab-ara">
+  <div class="sh">
+    <div class="sh-dot" style="background:#FEF2F0;color:#C0392B"><i class="ti ti-shield-exclamation" aria-hidden="true"></i></div>
+    <div><h2>Asset Risk Analysis (ARA)</h2><small>ISO 55001 §6.1 · ISO 31000 · SMRP Metric 1.1</small></div>
+  </div>
+  <div class="card" style="border-left:3px solid #C0392B">
+    <div class="card-lbl"><i class="ti ti-info-circle" aria-hidden="true"></i> What is an Asset Risk Analysis?</div>
+    <p style="font-size:13.5px;color:var(--txt2);line-height:1.65">ARA is the discipline that allows us to identify critical assets where their failure can generate the greatest impact for the organization (<strong style="color:#C0392B">Risk Cost</strong>). It focuses maintenance where it really protects the operation and its environment (<strong style="color:#1E7B45">Mitigation Cost</strong>).</p>
+    <div class="quote" style="margin-top:.75rem"><p>"A hospital does not attend first to the one that arrived the earliest. It attends first to the one who has the highest risk of dying."</p></div>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <div class="card-lbl"><i class="ti ti-math-function" aria-hidden="true"></i> Risk Quantification Formula</div>
+      <div class="fbox"><div class="fbox-lbl">Core Formula — "Quantified Risk Exposure"</div><div class="fbox-txt">Consequence (Severity/Impact)<br>× Probability (Likelihood)<br>= Risk Priority Number (RPN)</div></div>
+      <div style="margin-top:.75rem">
+        <div style="font-size:12px;color:var(--txt2);margin-bottom:6px"><strong>Criticality Analysis asks:</strong></div>
+        <ul class="pl">
+          <li>If the asset fails, in what areas can it cause impact on the operation?</li>
+          <li>How severe would the impact be?</li>
+        </ul>
+        <div style="font-size:12px;color:var(--txt2);margin-top:8px;margin-bottom:4px"><strong>Important probability data:</strong></div>
+        <ul class="pl">
+          <li>Age of the asset vs. Expected Useful Life (% life consumed)</li>
+          <li>Failure History — MTBF over last 3 years</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-lbl"><i class="ti ti-chart-bar" aria-hidden="true"></i> Consequence Categories & Weights</div>
+      <div class="wbar"><div class="wbar-row"><span>Operation / Production</span><span style="color:#C0392B">.50</span></div><div class="wbar-track"><div class="wbar-fill" style="width:50%;background:#C0392B"></div></div></div>
+      <div class="wbar"><div class="wbar-row"><span>Security / Regulatory Compliance</span><span style="color:#D35400">.35</span></div><div class="wbar-track"><div class="wbar-fill" style="width:35%;background:#D35400"></div></div></div>
+      <div class="wbar"><div class="wbar-row"><span>Environmental</span><span style="color:#1E7B45">.15</span></div><div class="wbar-track"><div class="wbar-fill" style="width:15%;background:#1E7B45"></div></div></div>
+      <div class="wbar"><div class="wbar-row"><span>Cost of Maintenance</span><span style="color:#185FA5">.10</span></div><div class="wbar-track"><div class="wbar-fill" style="width:10%;background:#185FA5"></div></div></div>
+      <div style="font-size:10px;color:var(--txt3);margin-top:6px;font-family:'JetBrains Mono',monospace">Weights must always sum to 1.0 (100%) ✓</div>
+      <div class="fbox" style="margin-top:.75rem"><div class="fbox-lbl">Consequence Score Formula</div><div class="fbox-txt" style="font-size:11px">C = (Ops×.50) + (Sec×.35)<br>+ (Env×.15) + (Maint×.10)</div></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-lbl"><i class="ti ti-flask" aria-hidden="true"></i> Practical Example — Process Pump PA01</div>
+    <div class="grid2" style="margin:0">
+      <div>
+        <div style="font-size:12px;font-weight:600;margin-bottom:8px">Consequence Scoring</div>
+        <div class="tscroll"><table class="score-tbl">
+          <thead><tr><th>Category</th><th>Rating (1–5)</th><th>Weight</th><th>Score</th></tr></thead>
+          <tbody>
+            <tr><td>Operation/Production</td><td><span class="star">★★★★★</span> 5</td><td class="mono">.50</td><td class="mono" style="color:#C0392B;font-weight:700">2.5</td></tr>
+            <tr><td>Environmental</td><td><span class="star">★★★</span> 3</td><td class="mono">.15</td><td class="mono">0.5</td></tr>
+            <tr><td>Security/Regulatory</td><td><span class="star">★★★★</span> 4</td><td class="mono">.35</td><td class="mono">1.4</td></tr>
+            <tr><td>Cost of Maintenance</td><td><span class="star">★★★★★</span> 5</td><td class="mono">.10</td><td class="mono">0.5</td></tr>
+            <tr style="background:#F8F9FA"><td colspan="3" style="font-weight:700;text-align:right;padding-right:12px">Total Consequence Score</td><td class="mono" style="color:#C0392B;font-weight:700;font-size:14px">4.8</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <div>
+        <div style="font-size:12px;font-weight:600;margin-bottom:8px">Probability Assessment</div>
+        <div style="font-size:13px;color:var(--txt2);line-height:1.7">Age: <strong>8 years</strong> / Expected Life: <strong>10 years</strong><br>Life Consumed: <strong style="color:#C0392B">80%</strong><br>Failures (last 3 yrs): <strong>3 failures</strong></div>
+        <div style="background:#F0FDF4;border:1px solid #BBF7D0;border-radius:6px;padding:.6rem .75rem;margin-top:.65rem">Probability = <strong style="color:#15803D">High</strong> · Score = <strong style="color:#C0392B;font-size:15px">4</strong></div>
+        <div class="fbox" style="margin-top:.65rem"><div class="fbox-lbl">RPN Calculation</div><div class="fbox-txt">4.8 × 4.0 = <strong style="color:#F5C518;font-size:15px">19.2 → HIGH 🔴</strong></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <div class="card-lbl"><i class="ti ti-layout-grid" aria-hidden="true"></i> Risk Classification (5×5 Matrix)</div>
+      <div class="rmat" style="margin-bottom:10px">
+        <div class="rc-lbl" style="writing-mode:vertical-rl;transform:rotate(180deg);font-size:8px">CONSEQUENCE→</div>
+        <div class="rc-hdr rc">P1</div><div class="rc-hdr rc">P2</div><div class="rc-hdr rc">P3</div><div class="rc-hdr rc">P4</div><div class="rc-hdr rc">P5</div>
+        <div class="rc-lbl">C5</div><div class="ry rc">5</div><div class="ry rc">10</div><div class="rr rc">15</div><div class="rr rc">20</div><div class="rr rc">25</div>
+        <div class="rc-lbl">C4</div><div class="rg rc">4</div><div class="ry rc">8</div><div class="ry rc">12</div><div class="rr rc">16</div><div class="rr rc">20</div>
+        <div class="rc-lbl">C3</div><div class="rg rc">3</div><div class="rg rc">6</div><div class="ry rc">9</div><div class="ry rc">12</div><div class="rr rc">15</div>
+        <div class="rc-lbl">C2</div><div class="rg rc">2</div><div class="rg rc">4</div><div class="rg rc">6</div><div class="ry rc">8</div><div class="ry rc">10</div>
+        <div class="rc-lbl">C1</div><div class="rg rc">1</div><div class="rg rc">2</div><div class="rg rc">3</div><div class="rg rc">4</div><div class="ry rc">5</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:5px">
+        <div style="display:flex;align-items:center;gap:8px"><div style="width:14px;height:14px;border-radius:3px;background:#D4EDDA;flex-shrink:0"></div><span style="font-size:12px"><strong>RPN 1–6</strong> — Low Risk</span></div>
+        <div style="display:flex;align-items:center;gap:8px"><div style="width:14px;height:14px;border-radius:3px;background:#FFF3CD;flex-shrink:0"></div><span style="font-size:12px"><strong>RPN 7–14</strong> — Medium Risk</span></div>
+        <div style="display:flex;align-items:center;gap:8px"><div style="width:14px;height:14px;border-radius:3px;background:#F8D7DA;flex-shrink:0"></div><span style="font-size:12px"><strong>RPN 15–25</strong> — High Risk</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-lbl"><i class="ti ti-brain" aria-hidden="true"></i> Key Principles</div>
+      <ul class="pl">
+        <li>Priority is not only knowing which equipment is critical — it's knowing which carries the highest risk right now.</li>
+        <li>The RPN is dynamic: updates as age, usage, and failure history change.</li>
+        <li>Weights must always sum to 1.0 (100%). Any deviation invalidates all risk scores.</li>
+        <li>ARA is the foundation: no credible RCM strategy or work prioritization is possible without it.</li>
+        <li>High-risk assets (RPN ≥ 15) must be reviewed at least every 90 days.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-lbl"><i class="ti ti-chart-area-line" aria-hidden="true"></i> Advanced Probability Models (Mature Organizations)</div>
+    <div class="grid3" style="margin:0">
+      <div style="background:var(--bg);border-radius:7px;padding:.65rem .75rem"><div style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;margin-bottom:3px">Weibull (2P / 3P)</div><div style="font-size:11px;color:var(--txt3)">Age-related failure analysis. Parameters α (scale) and β (shape) characterize the failure distribution over time.</div></div>
+      <div style="background:var(--bg);border-radius:7px;padding:.65rem .75rem"><div style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;margin-bottom:3px">Gamma-Poisson / Bayesian</div><div style="font-size:11px;color:var(--txt3)">Models count-based failure events with uncertainty in the rate. Useful for variable failure rate assets.</div></div>
+      <div style="background:var(--bg);border-radius:7px;padding:.65rem .75rem"><div style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;margin-bottom:3px">Crow-AMSAA</div><div style="font-size:11px;color:var(--txt3)">Reliability growth or degradation trend analysis. Ideal for repairable systems with event history.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PANEL 2: RCM ══ -->
+<div class="panel" id="panel-rcm" role="tabpanel" aria-labelledby="tab-rcm" hidden>
+  <div class="sh">
+    <div class="sh-dot" style="background:#FEF8F0;color:#D35400"><i class="ti ti-settings-2" aria-hidden="true"></i></div>
+    <div><h2>Reliability-Centered Maintenance (RCM)</h2><small>SAE JA1011 · SAE JA1012 · IEC 60300-3-11 · ISO 14224 · RCM2 Moubray</small></div>
+  </div>
+  <div class="card" style="border-left:3px solid #D35400">
+    <div class="card-lbl"><i class="ti ti-info-circle" aria-hidden="true"></i> Core Principle</div>
+    <p style="font-size:13.5px;color:var(--txt2);line-height:1.65">RCM maps each asset's failure modes to their consequences, then assigns the most technically appropriate and cost-effective maintenance strategy — not to do <em>more</em> maintenance, but to apply the <strong>correct strategy for each failure mode</strong>.</p>
+    <div class="quote"><p>"RCM does not seek more maintenance. It seeks to apply the correct strategy for each failure mode."</p><cite>— Reliability Day Workshop</cite></div>
+  </div>
+  <div class="card">
+    <div class="card-lbl"><i class="ti ti-route" aria-hidden="true"></i> RCM Analysis Flow (5 Steps)</div>
+    <div class="flow">
+      <div class="fs"><div class="fs-n">1</div><div class="fs-l">Asset</div><div class="fs-s">Define scope & boundary</div></div>
+      <div class="fs"><div class="fs-n">2</div><div class="fs-l">Functions</div><div class="fs-s">Primary & secondary</div></div>
+      <div class="fs"><div class="fs-n">3</div><div class="fs-l">Failure Mode</div><div class="fs-s">FMEA / FMECA analysis</div></div>
+      <div class="fs"><div class="fs-n">4</div><div class="fs-l">Criticality/Risk</div><div class="fs-s">RPN from ARA</div></div>
+      <div class="fs"><div class="fs-n">5</div><div class="fs-l">Strategy</div><div class="fs-s">PM / PdM / RTF / Redesign</div></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-lbl"><i class="ti ti-engine" aria-hidden="true"></i> Simple RCM Example — Asset: Process Pump (Function: Pump fluid at 200 gpm)</div>
+    <div class="pump-steps">
+      <div class="pstep"><div class="pstep-hdr">Step 1 — Function</div><div class="pstep-body">What should the asset do?<br><strong>Maintain 200 gpm flow to the process.</strong></div></div>
+      <div class="pstep"><div class="pstep-hdr">Step 2 — Functional Failure</div><div class="pstep-body">How does the function fail?<br><strong>The pump does not deliver the required flow.</strong></div></div>
+      <div class="pstep"><div class="pstep-hdr">Step 3 — Failure Modes</div><div class="pstep-body"><strong>• Mechanical seal failure<br>• Impeller wear<br>• Motor failure<br>• Cavitation</strong></div></div>
+      <div class="pstep"><div class="pstep-hdr">Step 4 — Failure Consequence</div><div class="pstep-body"><strong>• Production interruption<br>• Fluid leak<br>• Damage to other equipment</strong><br><span style="color:#F5C518;font-weight:700">→ Risk Level: HIGH</span></div></div>
+    </div>
+    <div style="margin-top:.75rem">
+      <div style="font-size:12px;font-weight:600;margin-bottom:.5rem">Step 5 — Maintenance Strategy per Failure Mode</div>
+      <div class="grid4" style="margin:0">
+        <div style="background:var(--bg);border-radius:7px;padding:.6rem .75rem;text-align:center"><div style="font-size:11px;font-weight:600;margin-bottom:4px">Mechanical Seal</div><div style="font-size:10px;color:var(--txt3)">Inspection + scheduled replacement (PM)</div></div>
+        <div style="background:var(--bg);border-radius:7px;padding:.6rem .75rem;text-align:center"><div style="font-size:11px;font-weight:600;margin-bottom:4px">Bearings</div><div style="font-size:10px;color:var(--txt3)">Vibration monitoring (PdM)</div></div>
+        <div style="background:var(--bg);border-radius:7px;padding:.6rem .75rem;text-align:center"><div style="font-size:11px;font-weight:600;margin-bottom:4px">Motor</div><div style="font-size:10px;color:var(--txt3)">Electrical analysis (PdM)</div></div>
+        <div style="background:var(--bg);border-radius:7px;padding:.6rem .75rem;text-align:center"><div style="font-size:11px;font-weight:600;margin-bottom:4px">Impeller</div><div style="font-size:10px;color:var(--txt3)">Scheduled inspection (PM)</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <div class="card-lbl"><i class="ti ti-list-check" aria-hidden="true"></i> Maintenance Strategies</div>
+      <ul class="pl">
+        <li><strong>Preventive (PM)</strong> — Time-based. Use when failure is age-related and P-F interval is known.</li>
+        <li><strong>Predictive (PdM)</strong> — Condition-based: vibration, thermography, oil analysis. Preferred for RPN ≥ 15 (≥ 60% of tasks).</li>
+        <li><strong>Run-to-Failure (RTF)</strong> — Only when consequences are low AND no cost-effective proactive task exists. Never on RPN ≥ 15.</li>
+        <li><strong>Redesign</strong> — When no maintenance task can reduce risk to acceptable level (failure keeps repeating).</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-lbl"><i class="ti ti-tool" aria-hidden="true"></i> Analysis Methodologies</div>
+      <ul class="pl">
+        <li><strong>FMA</strong> — Failure Mode Analysis: initial identification of how an asset can fail.</li>
+        <li><strong>FMEA</strong> — Failure Mode and Effects Analysis: adds consequences to each mode.</li>
+        <li><strong>FMECA</strong> — Adds criticality ranking, directly linked to ARA-derived RPN scores.</li>
+        <li><strong>FTA</strong> — Fault Tree Analysis: top-down logic for root cause identification.</li>
+        <li><strong>ETA</strong> — Event Tree Analysis: forward logic for consequence modeling after failure.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-lbl"><i class="ti ti-alert-triangle" aria-hidden="true"></i> Why Maintenance Programs Fail</div>
+    <ul class="pl">
+      <li>Many preventive tasks with no criticality focus — treating all assets equally regardless of risk.</li>
+      <li>Backlog managed by urgency and arrival order, not by risk priority (RPN).</li>
+      <li>RCM analysis disconnected from execution — strategies defined but not followed in work bank.</li>
+      <li>Scheduling resources without validating that work is ready (readiness &lt; 85%).</li>
+      <li>Strategic maintenance not linked to quantified risk protection.</li>
+    </ul>
+    <div class="bm"><div class="bm-ico"><i class="ti ti-bolt" aria-hidden="true"></i></div><div class="bm-txt"><strong>Key Integration Rule:</strong> Always validate the RCM strategy before assigning a work order. Why plan preventive maintenance on assets whose strategy is Run-to-Failure?</div></div>
+  </div>
+  <div class="card">
+    <div class="card-lbl"><i class="ti ti-trending-up" aria-hidden="true"></i> Risk Analysis + RCM → Business Value</div>
+    <div class="grid2" style="margin:0">
+      <div style="background:#FEF2F0;border-radius:8px;padding:.75rem 1rem;border:1px solid #FCCDC8"><div style="font-size:11px;font-weight:700;color:#C0392B;margin-bottom:4px">Without Risk Mitigation</div><div style="font-size:12px;color:#922B21">Maintenance and operational costs increase uncontrollably. Reactive mode dominates.</div></div>
+      <div style="background:#EDF7F5;border-radius:8px;padding:.75rem 1rem;border:1px solid #A8DDD3"><div style="font-size:11px;font-weight:700;color:#0D7A6B;margin-bottom:4px">With Risk Mitigation</div><div style="font-size:12px;color:#0D7A6B">Controlled costs, opportunity for savings and better capital investment. Proactive execution.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PANEL 3: P&S ══ -->
+<div class="panel" id="panel-ps" role="tabpanel" aria-labelledby="tab-ps" hidden>
+  <div class="sh">
+    <div class="sh-dot" style="background:#EDF7F5;color:#0D7A6B"><i class="ti ti-calendar-event" aria-hidden="true"></i></div>
+    <div><h2>Risk-Based Planning & Scheduling</h2><small>Doc Palmer Framework · SMRP Metrics 5.1 & 5.4 · ISO 55001 §8.1</small></div>
+  </div>
+  <div class="quote" style="margin-bottom:.9rem"><p>"The best maintenance is not the one done the most — it's done when the work is ready, on the right asset, at the right time."</p><cite>— Saul Soto, Reliability Day Workshop</cite></div>
+  <div class="card" style="border-left:3px solid #0D7A6B">
+    <div class="card-lbl"><i class="ti ti-route" aria-hidden="true"></i> Planning Discipline — 5 Stages</div>
+    <div class="flow">
+      <div class="fs"><div class="fs-n">1</div><div class="fs-l">Work Bank</div><div class="fs-s">Backlog + PM list</div></div>
+      <div class="fs"><div class="fs-n">2</div><div class="fs-l">Prioritization</div><div class="fs-s">Priority Index</div></div>
+      <div class="fs"><div class="fs-n">3</div><div class="fs-l">Work Package</div><div class="fs-s">≥ 85% Readiness</div></div>
+      <div class="fs"><div class="fs-n">4</div><div class="fs-l">Scheduling</div><div class="fs-s">Capacity-based</div></div>
+      <div class="fs"><div class="fs-n">5</div><div class="fs-l">Execution</div><div class="fs-s">WO completion</div></div>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <div class="card-lbl"><i class="ti ti-list" aria-hidden="true"></i> Stage 1: Work Bank</div>
+      <ul class="pl">
+        <li>List of unfinished work (backlog) and periodic or routine jobs to be executed.</li>
+        <li>Identification of specialties (Mechanic, Electrician, Technician) by work activity.</li>
+        <li>Estimation of man-hours — does not need to be perfect, adjust as you go.</li>
+        <li>Always organize the list by critical and highest-risk equipment (according to ARA).</li>
+        <li>Validate the RCM strategy before defining what will be done.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-lbl"><i class="ti ti-sort-descending" aria-hidden="true"></i> Stage 2: Work Prioritization</div>
+      <div class="fbox"><div class="fbox-lbl">Recommended Priority Index Formula</div><div class="fbox-txt" style="font-size:11px">PI = (Cal.RPN / Max RPN × 100 × W₁)<br>+ (WT Rating × 100 × W₂)<br>+ (Readiness × 100 × W₃)</div></div>
+      <ul class="pl" style="margin-top:.6rem">
+        <li>Priority = Risk (RPN) + Work Type + Readiness — all three elements.</li>
+        <li>Not only to attend emergencies — what generates most value or protection if executed first?</li>
+        <li>Assigning unready work = wasted resources, constant rescheduling, uncontrolled backlog.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-lbl"><i class="ti ti-package" aria-hidden="true"></i> Stage 3: Work Package — Readiness Model (≥ 85%)</div>
+    <p style="font-size:13px;color:var(--txt2);margin-bottom:.75rem"><em>"Everything you need to know how ready the job is."</em> The plan doesn't have to be perfect — achieve <strong>≥ 85% Readiness</strong> before scheduling. Identify the <strong style="color:#C0392B">Key Blocker</strong>.</p>
+    <div class="grid3">
+      <div><div style="font-size:10px;font-weight:700;color:var(--txt3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px">Technical</div><ul class="pl" style="font-size:12px"><li>Scope definition (15%)</li><li>Identified materials (15%)</li><li>Specialty definition (15%)</li><li>Estimation of time (10%)</li></ul></div>
+      <div><div style="font-size:10px;font-weight:700;color:var(--txt3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px">Resources & Operations</div><ul class="pl" style="font-size:12px"><li>Operation availability (<span style="color:#C0392B;font-weight:700">ESSENTIAL</span>)</li><li>Tools & equipment (10%)</li><li>Safety / Permits (5%)</li><li>Budget code assigned</li></ul></div>
+      <div><div style="font-size:10px;font-weight:700;color:var(--txt3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px">Key Rules</div><ul class="pl" style="font-size:12px"><li>Not all items carry equal weight — identify the Key Blocker.</li><li>Critical assets not at 85% must be escalated immediately.</li><li>Organize ready jobs by risk level (RPN), not by date.</li></ul></div>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <div class="card-lbl"><i class="ti ti-calendar-stats" aria-hidden="true"></i> Stage 4: Scheduling Principles</div>
+      <ul class="pl">
+        <li>Schedule <strong>110–120% of available craft capacity</strong> — there will always be work not carried out due to unforeseen events.</li>
+        <li>The Planner must <strong>not</strong> assign daily tasks to each technician — delegate to the Supervisor.</li>
+        <li>Technicians need: priority, ready work, reference documentation, and available tools.</li>
+        <li>Focus on getting jobs ready enough for <strong>the next week</strong>. Protect the Planner's time.</li>
+        <li>High-RPN WOs (RPN ≥ 15) must be scheduled within <strong>72 hours</strong> of becoming available.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-lbl"><i class="ti ti-users" aria-hidden="true"></i> Capacity by Craft (Example)</div>
+      <table style="width:100%;border-collapse:collapse;font-size:12px">
+        <thead><tr style="background:var(--navy)"><th style="color:rgba(255,255,255,.75);padding:7px 9px;text-align:left;font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:.06em">Craft</th><th style="color:rgba(255,255,255,.75);padding:7px 9px;font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:.06em">Staff</th><th style="color:rgba(255,255,255,.75);padding:7px 9px;font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:.06em">Total Hrs</th><th style="color:rgba(255,255,255,.75);padding:7px 9px;font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:.06em">Available</th></tr></thead>
+        <tbody>
+          <tr style="border-bottom:1px solid var(--border)"><td style="padding:7px 9px">Mechanic</td><td style="padding:7px 9px;font-family:'JetBrains Mono',monospace">5</td><td style="padding:7px 9px;font-family:'JetBrains Mono',monospace">200</td><td style="padding:7px 9px;font-family:'JetBrains Mono',monospace;color:#1E7B45;font-weight:700">180</td></tr>
+          <tr style="border-bottom:1px solid var(--border)"><td style="padding:7px 9px">Electrician</td><td style="padding:7px 9px;font-family:'JetBrains Mono',monospace">3</td><td style="padding:7px 9px;font-family:'JetBrains Mono',monospace">120</td><td style="padding:7px 9px;font-family:'JetBrains Mono',monospace;color:#1E7B45;font-weight:700">108</td></tr>
+          <tr><td style="padding:7px 9px">Technician</td><td style="padding:7px 9px;font-family:'JetBrains Mono',monospace">4</td><td style="padding:7px 9px;font-family:'JetBrains Mono',monospace">160</td><td style="padding:7px 9px;font-family:'JetBrains Mono',monospace;color:#1E7B45;font-weight:700">144</td></tr>
+        </tbody>
+      </table>
+      <div class="bm" style="margin-top:.75rem"><div class="bm-ico"><i class="ti ti-bolt" aria-hidden="true"></i></div><div class="bm-txt"><strong>SMRP Benchmark:</strong> Organizations with SC &gt; 85% invest 80% of planning time BEFORE execution — not during or after.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PANEL 4: KPIs ══ -->
+<div class="panel" id="panel-kpis" role="tabpanel" aria-labelledby="tab-kpis" hidden>
+  <div class="sh">
+    <div class="sh-dot" style="background:#EEF5FC;color:#185FA5"><i class="ti ti-chart-line" aria-hidden="true"></i></div>
+    <div><h2>KPIs, Targets & Benchmarks</h2><small>ISO 55001 · SMRP Best Practices · RCM2 Moubray · EN 15341</small></div>
+  </div>
+  <div class="quote" style="margin-bottom:1rem"><p>"What gets measured, doesn't improve. KPIs are not goals — they are mirrors that show the gap between where you are and where you need to be."</p></div>
+  <div class="pillars">
+    <div class="pillar p1"><div class="pillar-n">1</div><div class="pillar-t">Risk Management</div><div class="pillar-q">Are we attacking the right assets?</div><div class="pillar-std">ISO 55001 §6.1</div></div>
+    <div class="pillar p2"><div class="pillar-n">2</div><div class="pillar-t">RCM Strategy</div><div class="pillar-q">Are we maintaining correctly?</div><div class="pillar-std">RCM2 Moubray</div></div>
+    <div class="pillar p3"><div class="pillar-n">3</div><div class="pillar-t">Job Preparation</div><div class="pillar-q">Is the work ready to execute?</div><div class="pillar-std">SMRP Metric 5.1</div></div>
+    <div class="pillar p4"><div class="pillar-n">4</div><div class="pillar-t">Scheduling</div><div class="pillar-q">Are we executing at the right pace?</div><div class="pillar-std">SMRP Metric 5.4</div></div>
+  </div>
+
+  <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#C0392B;display:flex;align-items:center;gap:5px;margin-bottom:.5rem"><i class="ti ti-shield-exclamation" aria-hidden="true"></i> Risk Analysis KPIs — ISO 55001 §6.1 · SMRP 1.1</div>
+  <div class="card" style="padding:0;overflow:hidden;margin-bottom:1.1rem">
+    <div class="tscroll"><table class="kt"><thead><tr><th style="width:36%">KPI</th><th style="width:36%">Formula</th><th style="width:14%">Target</th><th>Frequency</th></tr></thead><tbody>
+      <tr><td>% Assets with RPN Calculated</td><td class="mono">Assets with RPN / Total assets × 100</td><td><span class="tbadge t-g">≥ 100%</span></td><td style="color:var(--txt3);font-size:11px">Quarterly</td></tr>
+      <tr><td>% High-Risk Assets (RPN ≥ 15)</td><td class="mono">Assets RPN ≥ 15 / Total × 100</td><td><span class="tbadge t-r">&lt; 20%</span></td><td style="color:var(--txt3);font-size:11px">Monthly</td></tr>
+      <tr><td>RPN Accuracy vs Ideal</td><td class="mono">(1 − |RPN actual − RPN ideal| / RPN ideal) × 100</td><td><span class="tbadge t-g">≥ 85%</span></td><td style="color:var(--txt3);font-size:11px">Per review</td></tr>
+      <tr><td>% Assets without Assigned Strategy</td><td class="mono">Assets without strategy / Total × 100</td><td><span class="tbadge t-g">0%</span></td><td style="color:var(--txt3);font-size:11px">Monthly</td></tr>
+      <tr><td>Avg Time Between RPN Reviews</td><td class="mono">Σ days between reviews / N assets</td><td><span class="tbadge t-a">≤ 90 days</span></td><td style="color:var(--txt3);font-size:11px">Ongoing</td></tr>
+    </tbody></table></div>
+    <div class="bm" style="border-radius:0;margin:0"><div class="bm-ico"><i class="ti ti-bolt" aria-hidden="true"></i></div><div class="bm-txt"><strong>SMRP Benchmark:</strong> World-class plants have ≥ 95% of critical assets with documented and reviewed RPN at least quarterly.</div></div>
+  </div>
+
+  <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#0D7A6B;display:flex;align-items:center;gap:5px;margin-bottom:.5rem"><i class="ti ti-settings-2" aria-hidden="true"></i> RCM Strategy KPIs — RCM2 Moubray · ISO 14224 · SMRP 2.2</div>
+  <div class="card" style="padding:0;overflow:hidden;margin-bottom:1.1rem">
+    <div class="tscroll"><table class="kt"><thead><tr><th style="width:36%">KPI</th><th style="width:36%">Formula</th><th style="width:14%">Target</th><th>Frequency</th></tr></thead><tbody>
+      <tr><td>% Failure Modes with Correct Strategy</td><td class="mono">Correct strategies / Total modes × 100</td><td><span class="tbadge t-g">≥ 90%</span></td><td style="color:var(--txt3);font-size:11px">Per RCM review</td></tr>
+      <tr><td>% Critical Assets with FMEA Documented</td><td class="mono">Assets with FMEA / Critical assets × 100</td><td><span class="tbadge t-g">≥ 80%</span></td><td style="color:var(--txt3);font-size:11px">Semiannually</td></tr>
+      <tr><td>% Reactive vs Proactive Maintenance</td><td class="mono">Corrective hours / Total maint. hours × 100</td><td><span class="tbadge t-r">&lt; 20%</span></td><td style="color:var(--txt3);font-size:11px">Monthly</td></tr>
+      <tr><td>PdM / PM Ratio on High-Risk Assets</td><td class="mono">Predictive WOs / Total WOs on RPN ≥ 15 × 100</td><td><span class="tbadge t-g">≥ 60%</span></td><td style="color:var(--txt3);font-size:11px">Monthly</td></tr>
+      <tr><td>MTBF Trend</td><td class="mono">Total operation time / Number of failures</td><td><span class="tbadge t-g">↑ ≥ 10%/yr</span></td><td style="color:var(--txt3);font-size:11px">Monthly</td></tr>
+      <tr><td>% RTF Strategies in Critical Assets</td><td class="mono">RTF on RPN ≥ 15 / Total RTF × 100</td><td><span class="tbadge t-g">0%</span></td><td style="color:var(--txt3);font-size:11px">Monthly</td></tr>
+    </tbody></table></div>
+    <div class="bm" style="border-radius:0;margin:0"><div class="bm-ico"><i class="ti ti-bolt" aria-hidden="true"></i></div><div class="bm-txt"><strong>RCM2 Benchmark:</strong> World-class organizations maintain MTBF with a positive year-on-year trend and &lt; 15% reactive maintenance.</div></div>
+  </div>
+
+  <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#D35400;display:flex;align-items:center;gap:5px;margin-bottom:.5rem"><i class="ti ti-package" aria-hidden="true"></i> Job Preparation (Readiness) KPIs — SMRP Metric 5.1</div>
+  <div class="card" style="padding:0;overflow:hidden;margin-bottom:1.1rem">
+    <div class="tscroll"><table class="kt"><thead><tr><th style="width:40%">KPI</th><th style="width:32%">Formula</th><th style="width:14%">Target</th><th>Frequency</th></tr></thead><tbody>
+      <tr><td>% WOs with Readiness ≥ 85% When Scheduled</td><td class="mono">WOs ready ≥ 85% / Total sched. WOs × 100</td><td><span class="tbadge t-g">≥ 90%</span></td><td style="color:var(--txt3);font-size:11px">Weekly</td></tr>
+      <tr><td>% WOs Blocked by Operability Gate</td><td class="mono">WOs without oper. avail. / Total WOs × 100</td><td><span class="tbadge t-r">&lt; 5%</span></td><td style="color:var(--txt3);font-size:11px">Weekly</td></tr>
+      <tr><td>Average Backlog Readiness</td><td class="mono">Σ % Readiness / Total WOs in backlog</td><td><span class="tbadge t-g">≥ 80%</span></td><td style="color:var(--txt3);font-size:11px">Weekly</td></tr>
+      <tr><td>% WOs Completed without Rework</td><td class="mono">WOs without rework / Total completed × 100</td><td><span class="tbadge t-g">≥ 95%</span></td><td style="color:var(--txt3);font-size:11px">Monthly</td></tr>
+      <tr><td>Average Package Preparation Time</td><td class="mono">Planning hours / Planned WO</td><td><span class="tbadge t-b">≤ 4 hrs/WO</span></td><td style="color:var(--txt3);font-size:11px">Monthly</td></tr>
+    </tbody></table></div>
+  </div>
+
+  <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#1E7B45;display:flex;align-items:center;gap:5px;margin-bottom:.5rem"><i class="ti ti-calendar-event" aria-hidden="true"></i> Scheduling & Prioritization KPIs — SMRP Metric 5.4 · ISO 55001 §8.1</div>
+  <div class="card" style="padding:0;overflow:hidden;margin-bottom:1.1rem">
+    <div class="tscroll"><table class="kt"><thead><tr><th style="width:36%">KPI</th><th style="width:36%">Formula</th><th style="width:14%">Target</th><th>Frequency</th></tr></thead><tbody>
+      <tr><td>Schedule Compliance (SC)</td><td class="mono">WOs completed as planned / Total sched. × 100</td><td><span class="tbadge t-g">≥ 85%</span></td><td style="color:var(--txt3);font-size:11px">Weekly</td></tr>
+      <tr><td>% Corrective WOs vs Total Backlog</td><td class="mono">Corrective WOs / Total WOs × 100</td><td><span class="tbadge t-r">&lt; 20%</span></td><td style="color:var(--txt3);font-size:11px">Weekly</td></tr>
+      <tr><td>Scheduling Load vs Capacity</td><td class="mono">Scheduled hours / Available hours × 100</td><td><span class="tbadge t-b">110–120%</span></td><td style="color:var(--txt3);font-size:11px">Weekly</td></tr>
+      <tr><td>% High-RPN WOs Scheduled in &lt; 72h</td><td class="mono">WOs RPN ≥ 15 sched. &lt; 72h / Total RPN ≥ 15 × 100</td><td><span class="tbadge t-g">≥ 95%</span></td><td style="color:var(--txt3);font-size:11px">Ongoing</td></tr>
+      <tr><td>Total Backlog (Work Weeks)</td><td class="mono">Total backlog hours / Available hours per week</td><td><span class="tbadge t-b">4–6 weeks</span></td><td style="color:var(--txt3);font-size:11px">Weekly</td></tr>
+      <tr><td>Avg Priority Index of Completed Backlog</td><td class="mono">Σ PI completed WOs / Total completed WOs</td><td><span class="tbadge t-g">&gt; Avg PI pending</span></td><td style="color:var(--txt3);font-size:11px">Weekly</td></tr>
+    </tbody></table></div>
+    <div class="bm" style="border-radius:0;margin:0"><div class="bm-ico"><i class="ti ti-bolt" aria-hidden="true"></i></div><div class="bm-txt"><strong>SMRP Metric 5.4:</strong> SC &lt; 70% = reactive · 70–84% = developing · ≥ 85% = proactive standard · <strong>≥ 90% = World Class</strong></div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-lbl"><i class="ti ti-flag" aria-hidden="true"></i> Key Goals Summary</div>
+    <div class="goals">
+      <div class="goal g-g"><div class="goal-num">≥ 85%</div><div class="goal-txt">Minimum schedule compliance</div></div>
+      <div class="goal g-r"><div class="goal-num">&lt; 20%</div><div class="goal-txt">Maximum corrective maintenance</div></div>
+      <div class="goal g-b"><div class="goal-num">≥ 90%</div><div class="goal-txt">Work orders with Readiness ≥ 85% when scheduled</div></div>
+      <div class="goal g-a"><div class="goal-num">4–6</div><div class="goal-txt">Healthy backlog work weeks</div></div>
+      <div class="goal g-w"><div class="goal-num">0%</div><div class="goal-txt">Run-to-Failure on high-risk assets (RPN ≥ 15)</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PANEL 5: MATURITY ══ -->
+<div class="panel" id="panel-maturity" role="tabpanel" aria-labelledby="tab-maturity" hidden>
+  <div class="sh">
+    <div class="sh-dot" style="background:#EEF5FC;color:#185FA5"><i class="ti ti-trending-up" aria-hidden="true"></i></div>
+    <div><h2>Reliability Maturity Model</h2><small>Saul Soto · Risk-Driven Reliability Execution · Reliability Day Workshop</small></div>
+  </div>
+  <div class="grid4">
+    <div class="mcard m-r"><div class="mlbl">Reactive</div><div class="mrange">0–40 pts</div><div class="msigns-hdr">Signals</div><div class="msign">SC &lt; 70%</div><div class="msign">Corrective &gt; 40%</div><div class="msign">No documented RPN</div><div class="msign">Backlog &gt; 12 weeks</div><div class="mact-hdr">Priority Actions</div><div class="mact">Implement basic RPN</div><div class="mact">Assign dedicated planner</div><div class="mact">Minimal WO checklist</div></div>
+    <div class="mcard m-d"><div class="mlbl">Developing</div><div class="mrange">41–65 pts</div><div class="msigns-hdr">Signals</div><div class="msign">SC 70–84%</div><div class="msign">Corrective 20–40%</div><div class="msign">Partial RCM</div><div class="msign">Inconsistent Readiness</div><div class="mact-hdr">Priority Actions</div><div class="mact">FMEA Top 30% assets</div><div class="mact">Formal Readiness Checklist</div><div class="mact">Standard Priority Index</div></div>
+    <div class="mcard m-p"><div class="mlbl">Proactive</div><div class="mrange">66–80 pts</div><div class="msigns-hdr">Signals</div><div class="msign">SC 85–89%</div><div class="msign">Corrective 10–20%</div><div class="msign">RCM on Criticals</div><div class="msign">Readiness ≥ 80%</div><div class="mact-hdr">Priority Actions</div><div class="mact">Extend RCM to 60–80%</div><div class="mact">PdM on High-Risk Assets</div><div class="mact">Measure SC Weekly</div></div>
+    <div class="mcard m-w"><div class="mlbl">World Class</div><div class="mrange">81–100 pts</div><div class="msigns-hdr">Signals</div><div class="msign">SC ≥ 90%</div><div class="msign">Corrective &lt; 10%</div><div class="msign">MTBF positive trend</div><div class="msign">Backlog 4–6 weeks</div><div class="mact-hdr">Sustaining Actions</div><div class="mact">CMMS + Analytics</div><div class="mact">RCA for Critical Failures</div><div class="mact">MTBF Positive Annual Trend</div></div>
+  </div>
+  <hr>
+  <div class="sh" style="margin-top:.75rem;margin-bottom:.9rem">
+    <div class="sh-dot" style="background:#EEF5FC;color:#185FA5"><i class="ti ti-clipboard-check" aria-hidden="true"></i></div>
+    <div><h2>Maturity Scorecard — Consolidated View</h2><small>Key thresholds per discipline pillar</small></div>
+  </div>
+  <div class="grid4">
+    <div class="card" style="border-top:3px solid #C0392B;padding:.9rem"><div style="font-size:11px;font-weight:700;color:#C0392B;margin-bottom:8px;display:flex;align-items:center;gap:5px"><i class="ti ti-shield-exclamation" aria-hidden="true"></i> Risk Analysis</div><ul style="list-style:none;font-size:11px;color:var(--txt2)"><li style="padding:3px 0;border-bottom:1px solid var(--border)">RPN calculated ≥ 100%</li><li style="padding:3px 0;border-bottom:1px solid var(--border)">High risk &lt; 20%</li><li style="padding:3px 0;border-bottom:1px solid var(--border)">RPN accuracy ≥ 85%</li><li style="padding:3px 0">Review ≤ 90 days</li></ul><div style="margin-top:8px;font-family:'JetBrains Mono',monospace;font-size:10px;color:#C0392B;font-weight:700">ISO 55001</div></div>
+    <div class="card" style="border-top:3px solid #0D7A6B;padding:.9rem"><div style="font-size:11px;font-weight:700;color:#0D7A6B;margin-bottom:8px;display:flex;align-items:center;gap:5px"><i class="ti ti-settings-2" aria-hidden="true"></i> RCM Strategy</div><ul style="list-style:none;font-size:11px;color:var(--txt2)"><li style="padding:3px 0;border-bottom:1px solid var(--border)">Failure modes w/ strategy ≥ 90%</li><li style="padding:3px 0;border-bottom:1px solid var(--border)">FMEA documented ≥ 80%</li><li style="padding:3px 0;border-bottom:1px solid var(--border)">Reactive &lt; 20%</li><li style="padding:3px 0">PdM on high risk ≥ 60%</li></ul><div style="margin-top:8px;font-family:'JetBrains Mono',monospace;font-size:10px;color:#0D7A6B;font-weight:700">RCM2</div></div>
+    <div class="card" style="border-top:3px solid #D35400;padding:.9rem"><div style="font-size:11px;font-weight:700;color:#D35400;margin-bottom:8px;display:flex;align-items:center;gap:5px"><i class="ti ti-package" aria-hidden="true"></i> Readiness</div><ul style="list-style:none;font-size:11px;color:var(--txt2)"><li style="padding:3px 0;border-bottom:1px solid var(--border)">WOs ≥ 85% ready ≥ 90%</li><li style="padding:3px 0;border-bottom:1px solid var(--border)">Blocked gate &lt; 5%</li><li style="padding:3px 0;border-bottom:1px solid var(--border)">Avg backlog readiness ≥ 80%</li><li style="padding:3px 0">No rework ≥ 95%</li></ul><div style="margin-top:8px;font-family:'JetBrains Mono',monospace;font-size:10px;color:#D35400;font-weight:700">SMRP 5.1</div></div>
+    <div class="card" style="border-top:3px solid #1E7B45;padding:.9rem"><div style="font-size:11px;font-weight:700;color:#1E7B45;margin-bottom:8px;display:flex;align-items:center;gap:5px"><i class="ti ti-calendar-event" aria-hidden="true"></i> Scheduling</div><ul style="list-style:none;font-size:11px;color:var(--txt2)"><li style="padding:3px 0;border-bottom:1px solid var(--border)">Schedule compliance ≥ 85%</li><li style="padding:3px 0;border-bottom:1px solid var(--border)">Corrective &lt; 20%</li><li style="padding:3px 0;border-bottom:1px solid var(--border)">Load 110–120%</li><li style="padding:3px 0">Backlog 4–6 weeks</li></ul><div style="margin-top:8px;font-family:'JetBrains Mono',monospace;font-size:10px;color:#1E7B45;font-weight:700">SMRP 5.4</div></div>
+  </div>
+</div>
+
+<!-- ══ PANEL 6: STANDARDS ══ -->
+<div class="panel" id="panel-standards" role="tabpanel" aria-labelledby="tab-standards" hidden>
+  <div class="sh">
+    <div class="sh-dot" style="background:#EEF5FC;color:#185FA5"><i class="ti ti-certificate" aria-hidden="true"></i></div>
+    <div><h2>International Standards Reference</h2><small>Core standards governing Asset Management, Risk, RCM, and Maintenance KPIs</small></div>
+  </div>
+  <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#C0392B;margin-bottom:8px">Asset Management</div>
+  <div class="grid2" style="margin-bottom:1rem">
+    <div class="stdcard" style="border-left-color:#C0392B"><div class="stdcard-code" style="color:#C0392B">ISO 55000</div><div class="stdcard-name">Asset Management — Overview, principles and terminology</div><div class="stdcard-desc">Foundation vocabulary and principles. Establishes that asset management is about value realization, not cost minimization. Underpins all ARA and risk quantification frameworks.</div></div>
+    <div class="stdcard" style="border-left-color:#C0392B"><div class="stdcard-code" style="color:#C0392B">ISO 55001</div><div class="stdcard-name">Asset Management — Management systems requirements (Certifiable)</div><div class="stdcard-desc">Section 6.1 covers risk and opportunity assessment — the direct basis for ARA and RPN frameworks. Section 8.1 governs operational planning and control, directly governing Planning & Scheduling.</div></div>
+  </div>
+  <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#D35400;margin-bottom:8px">Risk Management</div>
+  <div class="grid2" style="margin-bottom:1rem">
+    <div class="stdcard" style="border-left-color:#D35400"><div class="stdcard-code" style="color:#D35400">ISO 31000</div><div class="stdcard-name">Risk Management — Guidelines</div><div class="stdcard-desc">Defines risk as the "effect of uncertainty on objectives." The Consequence × Probability = Risk model in ARA is directly derived from this standard's consequence-likelihood framework.</div></div>
+    <div class="stdcard" style="border-left-color:#D35400"><div class="stdcard-code" style="color:#D35400">ISO 14224</div><div class="stdcard-name">Petroleum & natural gas — Reliability and maintenance data</div><div class="stdcard-desc">Defines failure modes, failure mechanisms, and taxonomy for collecting maintenance and reliability data. Used as the data backbone for FMEA/FMECA analyses across industries.</div></div>
+  </div>
+  <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#0D7A6B;margin-bottom:8px">Reliability-Centered Maintenance</div>
+  <div class="grid2" style="margin-bottom:.75rem">
+    <div class="stdcard" style="border-left-color:#0D7A6B"><div class="stdcard-code" style="color:#0D7A6B">SAE JA1011</div><div class="stdcard-name">Evaluation Criteria for RCM Processes</div><div class="stdcard-desc">Defines the minimum criteria a process must satisfy to be called RCM. Includes the 7 mandatory questions for each failure mode and requires failure-finding tasks for hidden failures.</div></div>
+    <div class="stdcard" style="border-left-color:#0D7A6B"><div class="stdcard-code" style="color:#0D7A6B">SAE JA1012</div><div class="stdcard-name">A Guide to the RCM Standard</div><div class="stdcard-desc">Companion to JA1011. Provides guidance on operating context, functional failures, and the RCM decision logic — covers how to interpret and apply each of the 7 questions in practice.</div></div>
+  </div>
+  <div class="grid2" style="margin-bottom:1rem">
+    <div class="stdcard" style="border-left-color:#0D7A6B"><div class="stdcard-code" style="color:#0D7A6B">IEC 60300-3-11</div><div class="stdcard-name">Dependability — Application guide for RCM</div><div class="stdcard-desc">IEC's full application guide covering system selection through task implementation review. Widely used in defense, aerospace, and process industries.</div></div>
+    <div class="stdcard" style="border-left-color:#0D7A6B"><div class="stdcard-code" style="color:#0D7A6B">RCM2 (Moubray)</div><div class="stdcard-name">Reliability-Centered Maintenance, 2nd Edition</div><div class="stdcard-desc">Most widely applied RCM methodology globally. Defines the 7-question decision logic, P-F interval concept, and the 4 maintenance strategies. Basis for most industrial RCM programs.</div></div>
+  </div>
+  <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#185FA5;margin-bottom:8px">Maintenance KPIs, Planning & Best Practices</div>
+  <div class="grid2" style="margin-bottom:.75rem">
+    <div class="stdcard" style="border-left-color:#185FA5"><div class="stdcard-code" style="color:#185FA5">EN 15341</div><div class="stdcard-name">Maintenance — Maintenance Key Performance Indicators</div><div class="stdcard-desc">European standard defining 71 KPIs across economic, technical, and organizational categories. Provides the benchmark framework for Schedule Compliance, MTBF, and cost KPIs used in this workshop.</div></div>
+    <div class="stdcard" style="border-left-color:#185FA5"><div class="stdcard-code" style="color:#185FA5">SMRP Best Practices</div><div class="stdcard-name">Society for Maintenance & Reliability Professionals</div><div class="stdcard-desc">5 pillars: Business & Management, Manufacturing Process, Equipment Reliability, Organization & Leadership, Work Management. Metrics 1.1, 2.2, 5.1, and 5.4 directly referenced throughout this workshop.</div></div>
+  </div>
+  <div class="grid2">
+    <div class="stdcard" style="border-left-color:#185FA5"><div class="stdcard-code" style="color:#185FA5">Doc Palmer — P&S</div><div class="stdcard-name">Maintenance Planning, Scheduling, and Coordination</div><div class="stdcard-desc">The definitive practical reference. Establishes the Planner role, work package concept, 85% readiness principle, capacity-based scheduling (110–120%), and the protection of planner time. Global industry standard.</div></div>
+    <div class="stdcard" style="border-left-color:#185FA5"><div class="stdcard-code" style="color:#185FA5">ISO 55001 §8.1</div><div class="stdcard-name">Operational planning and control</div><div class="stdcard-desc">Requires organizations to plan, implement, control, and review processes to meet asset management requirements — directly governing the Planning & Scheduling discipline and resource allocation.</div></div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="ftr">
+  <div class="ftr-left">
+    <div class="ftr-brand"><strong>Risk-Driven Reliability Field Reference Guide</strong> · 2026 · Saul Soto — Reliability Day Workshop</div>
+    <div class="ftr-stds">ISO 55001 · ISO 31000 · SAE JA1011 · IEC 60300-3-11 · EN 15341 · SMRP Best Practices</div>
+  </div>
+  <div class="ftr-right">
+    <a href="https://visualk.com/en/" target="_blank" rel="noopener" class="ftr-logo-wrap" aria-label="VisualK — visit website" style="text-decoration:none">
+      <img src="assets/logo-visualk.png" alt="VisualK" class="ftr-logo" onerror="this.onerror=null;this.src='assets/logo-visualk.svg'">
+    </a>
+    <a href="https://visualk.com/en/" target="_blank" rel="noopener" class="ftr-link">visualk.com/en/ <span class="ftr-link-arr">↗</span></a>
+  </div>
+</div>
+</div>
+
+<script>
+(function(){
+  var tabs=document.querySelectorAll('.tab[data-panel]');
+  var panels=document.querySelectorAll('.panel[role="tabpanel"]');
+  function activate(id,btn){
+    tabs.forEach(function(t){
+      var on=t.dataset.panel===id;
+      t.classList.toggle('on',on);
+      t.setAttribute('aria-selected',on?'true':'false');
+    });
+    panels.forEach(function(p){
+      var on=p.id==='panel-'+id;
+      p.classList.toggle('on',on);
+      if(on){p.removeAttribute('hidden');}else{p.setAttribute('hidden','');}
+    });
+    if(btn)btn.focus();
+    try{history.replaceState(null,'','#'+id);}catch(e){}
+  }
+  tabs.forEach(function(btn){
+    btn.addEventListener('click',function(){activate(btn.dataset.panel,btn);});
+  });
+  var hash=location.hash.replace('#','');
+  if(hash&&document.getElementById('panel-'+hash)){
+    var t=document.querySelector('.tab[data-panel="'+hash+'"]');
+    activate(hash,t);
+  }
+})();
+</script>
+</body>
+</html>
