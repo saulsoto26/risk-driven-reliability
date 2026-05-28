@@ -26,7 +26,7 @@ Upload the full folder to any static host (Netlify, GitHub Pages, Azure Static W
 
 ## Standards referenced
 
-ISO 55001 · ISO 31000 · SAE JA1011 · IEC 60300-3-11 · EN 15341 · SMRP Best Practices · Doc Palmer P&S
+ISO 55001 · ISO 31000 · SAE JA1011 · IEC 60300-3-11 · EN 15341 · SMRP Best Practices · Planning and Scheduling Best Practices
 
 ## License
 
